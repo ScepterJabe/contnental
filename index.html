@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contnental Fitness Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#cc2200;--red2:#ff3311;--silver:#a8a8a8;--silver2:#d0d0d0;--dark:#080808;--dark2:#0f0f0f;--white:#efefef;--mid:#555;--bc:'Barlow Condensed',sans-serif;--mono:'DM Mono',monospace;--dm:'DM Sans',sans-serif;}
+html{scroll-behavior:smooth}
+body{font-family:var(--dm);background:var(--dark);color:var(--white);overflow-x:hidden;cursor:crosshair}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--red)}
+.ticker-top{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--dark);border-bottom:1px solid rgba(255,255,255,0.06);padding:8px 0;overflow:hidden;}
+.ticker-track{display:flex;white-space:nowrap;animation:tick 18s linear infinite}
+.ticker-item{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(239,239,239,0.35);padding:0 32px;display:flex;align-items:center;gap:16px;}
+.ticker-item b{color:var(--white);font-weight:500}.ticker-x{color:var(--red);font-size:8px}.ticker-arrow{color:var(--silver);opacity:0.4}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+nav{position:fixed;top:33px;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;transition:background 0.4s;}
+nav.scrolled{background:rgba(8,8,8,0.97);border-bottom:1px solid rgba(255,255,255,0.04)}
+.nav-left,.nav-right{display:flex;gap:8px;align-items:center}
+.nav-pill{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(239,239,239,0.55);text-decoration:none;border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:6px 16px;transition:all 0.2s;background:transparent;cursor:pointer;}
+.nav-pill:hover{color:var(--white);border-color:rgba(255,255,255,0.35)}
+.nav-logo-center{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--bc);font-weight:900;font-size:16px;letter-spacing:0.3em;text-transform:uppercase;color:var(--white);}
+.nav-cta{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);background:var(--white);border:none;border-radius:999px;padding:7px 18px;cursor:pointer;transition:all 0.2s;}
+.nav-cta:hover{background:var(--red);color:var(--white)}
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding-top:66px;}
+.hero-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80');background-size:cover;background-position:center;animation:zoomin 8s ease forwards;}
+@keyframes zoomin{from{transform:scale(1.06)}to{transform:scale(1.0)}}
+.hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.88),rgba(8,8,8,0.7));}
+.hero-slash{position:absolute;top:-10%;right:-5%;width:55%;height:80%;background:var(--red);clip-path:polygon(30% 0%,100% 0%,100% 100%,0% 100%);opacity:0;animation:slashIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;mix-blend-mode:multiply;}
+.hero-slash::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,8,8,0.7),rgba(8,8,8,0.1));}
+@keyframes slashIn{from{opacity:0;clip-path:polygon(100% 0%,100% 0%,100% 100%,100% 100%)}to{opacity:1;clip-path:polygon(30% 0%,100% 0%,100% 100%,0% 100%)}}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 32px;}
+.hero-meta{font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(239,239,239,0.3);margin-bottom:48px;display:flex;gap:32px;align-items:center;opacity:0;animation:fadeUp 0.7s 0.4s forwards;}
+.hero-meta span{color:rgba(239,239,239,0.55)}.hero-meta-dot{width:3px;height:3px;background:var(--red);border-radius:50%}
+.hero-wordmark{display:flex;align-items:baseline;line-height:1;margin-bottom:20px;}
+.hero-wordmark .letter{font-family:var(--bc);font-weight:900;font-style:italic;font-size:clamp(72px,13vw,180px);letter-spacing:-0.03em;text-transform:uppercase;color:var(--white);display:inline-block;opacity:0;transform:translateY(60px) skewX(-8deg);animation:letterIn 0.6s cubic-bezier(0.16,1,0.3,1) forwards;}
+.hero-wordmark .letter.red{color:var(--red);text-shadow:0 0 40px rgba(204,34,0,0.5)}
+@keyframes letterIn{to{opacity:1;transform:translateY(0) skewX(0deg)}}
+.hero-sub-line{font-family:var(--mono);font-size:11px;letter-spacing:0.4em;text-transform:uppercase;color:rgba(239,239,239,0.3);margin-bottom:52px;opacity:0;animation:fadeUp 0.7s 1.4s forwards;}
+.hero-ctas{display:flex;gap:24px;align-items:center;opacity:0;animation:fadeUp 0.7s 1.6s forwards;}
+.cta-bracket{font-family:var(--mono);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,0.25);padding:11px 28px;cursor:pointer;background:transparent;transition:all 0.2s;position:relative;overflow:hidden;}
+.cta-bracket::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);}
+.cta-bracket:hover::before{transform:translateX(0)}.cta-bracket:hover{border-color:var(--red)}.cta-bracket span{position:relative;z-index:1}
+.cta-bracket.ghost{color:rgba(239,239,239,0.4);border-color:rgba(255,255,255,0.1)}.cta-bracket.ghost::before{background:rgba(255,255,255,0.05)}.cta-bracket.ghost:hover{color:var(--white);border-color:rgba(255,255,255,0.25)}
+.hero-scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeUp 0.6s 2s forwards;}
+.hero-scroll-hint span{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:rgba(239,239,239,0.2)}
+.scroll-bar{width:1px;height:36px;background:linear-gradient(to bottom,var(--red),transparent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.2}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+section{padding:100px 64px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s,transform 0.8s}.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.sec-title{font-family:var(--bc);font-weight:900;font-size:clamp(38px,5vw,68px);line-height:1;text-transform:uppercase}
+.red-bar{width:36px;height:2px;background:var(--red);margin:20px 0}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--dark)}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:4/5;background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=900&q=80');background-size:cover;background-position:center;border:1px solid rgba(255,255,255,0.04);}
+.about-img-frame{position:absolute;inset:0;border:1px solid rgba(204,34,0,0.2);transform:translate(10px,10px);pointer-events:none}
+.about-badge{position:absolute;bottom:-16px;right:-16px;background:var(--red);padding:20px 24px;font-family:var(--bc);font-size:38px;font-weight:900;line-height:1;color:var(--white);}
+.about-badge small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;margin-top:3px;color:rgba(239,239,239,0.6)}
+.about-body p{color:var(--mid);font-size:14px;line-height:1.9;margin-bottom:14px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.04);margin-top:44px}
+.stat{background:var(--dark2);padding:22px 18px;text-align:center}
+.stat-n{font-family:var(--bc);font-weight:900;font-size:40px;color:var(--red);line-height:1}
+.stat-l{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid);margin-top:6px}
+#branches{background:var(--dark2);padding:80px 64px}
+.branches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.04);margin-top:52px}
+.branch-card{background:var(--dark2);padding:40px 32px;position:relative;overflow:hidden;transition:background 0.3s}
+.branch-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.branch-card:hover{background:#141414}.branch-card:hover::after{transform:scaleX(1)}
+.branch-num{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:rgba(255,255,255,0.12);margin-bottom:16px}
+.branch-name{font-family:var(--bc);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.branch-sub{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.branch-addr{font-size:13px;color:var(--mid);line-height:1.8}
+#classes{background:var(--dark);position:relative;overflow:hidden}
+.classes-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1400&q=80');background-size:cover;background-position:center;opacity:0.04;}
+.classes-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--bc);font-weight:900;font-style:italic;font-size:240px;color:rgba(204,34,0,0.04);white-space:nowrap;pointer-events:none;letter-spacing:-0.02em}
+.classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.04);margin-top:52px;position:relative;z-index:2}
+.class-card{background:rgba(8,8,8,0.92);padding:32px;transition:background 0.3s}.class-card:hover{background:#0f0f0f}
+.cc-num{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.12);margin-bottom:16px}
+.cc-name{font-family:var(--bc);font-weight:900;font-size:22px;text-transform:uppercase;color:var(--white);margin-bottom:10px}
+.cc-desc{font-size:13px;color:var(--mid);line-height:1.8}
+.cc-tag{display:inline-block;margin-top:18px;font-family:var(--mono);padding:4px 12px;background:rgba(204,34,0,0.08);border:1px solid rgba(204,34,0,0.2);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--red)}
+#pricing{background:var(--dark2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.04);margin-top:52px}
+.plan{background:var(--dark2);padding:44px 34px;border:1px solid transparent;transition:border-color 0.3s;position:relative}
+.plan:hover{border-color:rgba(255,255,255,0.08)}.plan.hot{background:var(--dark);border-color:var(--red)}
+.plan-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--red);padding:4px 18px;font-family:var(--mono);font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--white);white-space:nowrap}
+.plan-name{font-family:var(--bc);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--white)}
+.plan-price{font-family:var(--bc);font-weight:900;font-size:62px;color:var(--silver2);line-height:1;margin-top:18px}
+.plan-price sup{font-size:24px;vertical-align:top;margin-top:13px;display:inline-block}
+.plan-per{font-family:var(--mono);font-size:10px;color:var(--mid);margin-top:4px;letter-spacing:0.08em}
+.plan-list{list-style:none;margin:26px 0 30px;display:flex;flex-direction:column;gap:11px}
+.plan-list li{font-size:13px;color:var(--mid);padding-left:16px;position:relative}
+.plan-list li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--red);border-radius:50%}
+.plan-btn{width:100%;padding:13px;border:1px solid rgba(255,255,255,0.12);background:transparent;font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;color:var(--silver);transition:all 0.25s;position:relative;overflow:hidden;}
+.plan-btn::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1)}
+.plan-btn:hover::before,.plan.hot .plan-btn::before{transform:translateX(0)}.plan-btn:hover,.plan.hot .plan-btn{color:var(--white);border-color:var(--red)}.plan-btn span{position:relative;z-index:1}
+#trainers{background:var(--dark)}
+.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.04);margin-top:52px}
+.trainer{position:relative;overflow:hidden}
+.trainer-photo{width:100%;aspect-ratio:3/4;position:relative;overflow:hidden}
+.trainer-bg{position:absolute;inset:0;background-size:cover;background-position:center top;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1)}
+.trainer:hover .trainer-bg{transform:scale(1.06)}
+.trainer-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.95) 0%,rgba(8,8,8,0.1) 50%,transparent 100%)}
+.trainer-accent{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.trainer:hover .trainer-accent{transform:scaleX(1)}
+.trainer-info{position:absolute;bottom:0;left:0;right:0;padding:22px}
+.trainer-name{font-family:var(--bc);font-weight:900;font-size:20px;text-transform:uppercase;color:var(--white);letter-spacing:0.04em}
+.trainer-role{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--silver);margin-top:4px}
+.trainer-letter{position:absolute;top:14px;right:14px;font-family:var(--bc);font-weight:900;font-style:italic;font-size:80px;color:rgba(204,34,0,0.07);line-height:1}
+#contact{position:relative;padding:100px 64px}
+.contact-bg-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80');background-size:cover;background-position:center;opacity:0.05;}
+.contact-inner{position:relative;z-index:2}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:52px;align-items:start}
+.ci-label{font-family:var(--mono);font-size:9px;letter-spacing:0.24em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.ci-val{color:rgba(239,239,239,0.45);font-size:14px;line-height:1.9}.ci-block{margin-bottom:32px}
+.f-input,.f-textarea{width:100%;padding:13px 15px;background:rgba(255,255,255,0.02);border:none;border-bottom:1px solid rgba(255,255,255,0.08);color:var(--white);font-family:var(--dm);font-size:13px;outline:none;transition:border-color 0.2s;margin-bottom:16px;}
+.f-input:focus,.f-textarea:focus{border-color:var(--red)}
+.f-input::placeholder,.f-textarea::placeholder{color:rgba(239,239,239,0.15);font-family:var(--mono);font-size:11px;letter-spacing:0.1em}
+.f-textarea{resize:vertical;min-height:108px}
+.f-btn{width:100%;padding:14px;background:var(--red);border:none;color:var(--white);font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+.f-btn:hover{background:var(--red2)}
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,0.04);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;}
+.footer-logo{font-family:var(--bc);font-weight:900;font-style:italic;font-size:17px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(239,239,239,0.2)}
+.footer-copy{font-family:var(--mono);font-size:9px;color:rgba(239,239,239,0.15);letter-spacing:0.1em}
+@media(max-width:900px){
+  nav{padding:12px 20px;top:30px}.nav-logo-center{display:none}
+  .hero-wordmark .letter{font-size:clamp(52px,14vw,80px)}
+  section{padding:64px 24px}#branches{padding:64px 24px}#contact{padding:64px 24px}
+  #about{grid-template-columns:1fr;gap:56px}
+  .branches-grid,.classes-grid,.pricing-grid,.trainers-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  footer{flex-direction:column;gap:10px;padding:24px;text-align:center}
+  .hero-slash{width:100%;clip-path:polygon(0 60%,100% 30%,100% 100%,0 100%);top:auto;bottom:0;height:50%;right:0}
+}
+</style>
+</head>
+<body>
+<div class="ticker-top"><div class="ticker-track">
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span><b>Davao City</b></span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>7.1907&#176; N, 125.4553&#176; E</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span><b>CONTNENTAL&#174;</b></span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Train Hard. No Excuses.</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span>Downtown Torres</span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Ecoland Prime</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span>Lanang Extreme</span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Est. 2018</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span><b>Davao City</b></span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>7.1907&#176; N, 125.4553&#176; E</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span><b>CONTNENTAL&#174;</b></span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Train Hard. No Excuses.</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span>Downtown Torres</span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Ecoland Prime</span>
+  <span class="ticker-item"><span class="ticker-x">&#10005;</span>Lanang Extreme</span>
+  <span class="ticker-item"><span class="ticker-arrow">&#8594;</span>Est. 2018</span>
+</div></div>
+
+<nav id="mainNav">
+  <div class="nav-left"><a href="#classes" class="nav-pill">Programs</a><a href="#branches" class="nav-pill">Locations</a></div>
+  <div class="nav-logo-center">Contnental&#174;</div>
+  <div class="nav-right"><a href="#about" class="nav-pill">Info</a><button class="nav-cta">Join Now</button></div>
+</nav>
+
+<section id="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-photo-overlay"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Davao City</span><div class="hero-meta-dot"></div>
+      <span>7.1907&#176; N / 125.4553&#176; E</span><div class="hero-meta-dot"></div>
+      <span>Est. 2018</span>
+    </div>
+    <div class="hero-wordmark">
+      <span class="letter" style="animation-delay:0.5s">C</span>
+      <span class="letter" style="animation-delay:0.58s">O</span>
+      <span class="letter" style="animation-delay:0.66s">N</span>
+      <span class="letter" style="animation-delay:0.74s">T</span>
+      <span class="letter" style="animation-delay:0.82s">N</span>
+      <span class="letter red" style="animation-delay:0.90s">E</span>
+      <span class="letter" style="animation-delay:0.98s">N</span>
+      <span class="letter" style="animation-delay:1.06s">T</span>
+      <span class="letter" style="animation-delay:1.14s">A</span>
+      <span class="letter" style="animation-delay:1.22s">L</span>
+    </div>
+    <p class="hero-sub-line">Fitness Gym &#8212; Davao City, Philippines</p>
+    <div class="hero-ctas">
+      <button class="cta-bracket"><span>[Start Training]</span></button>
+      <button class="cta-bracket ghost"><span>[Explore Programs]</span></button>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span>Scroll</span><div class="scroll-bar"></div></div>
+</section>
+
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <div class="about-img"></div>
+    <div class="about-img-frame"></div>
+    <div class="about-badge">6+<small>Years</small></div>
+  </div>
+  <div class="about-body">
+    <p class="sec-label reveal">Who We Are</p>
+    <h2 class="sec-title reveal d1">Built for<br>Champions.</h2>
+    <div class="red-bar reveal d2"></div>
+    <p class="reveal d2">Continental Fitness Gym is Davao's premier destination for serious training. With three fully-equipped locations across the city, we've built a community of athletes, bodybuilders, and fitness enthusiasts who refuse to settle for average.</p>
+    <p class="reveal d3">Every floor, every machine, every trainer — selected to help you hit goals you didn't think were possible.</p>
+    <div class="stats-row reveal d4">
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Locations</div></div>
+      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Members</div></div>
+      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Trainers</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <p class="sec-label reveal">Our Locations</p>
+  <h2 class="sec-title reveal d1">Three Gyms.<br>One Standard.</h2>
+  <div class="branches-grid">
+    <div class="branch-card reveal d1"><div class="branch-num">01 &#8212;</div><div class="branch-name">Continental</div><div class="branch-sub">Downtown Torres</div><div class="branch-addr">JP Laurel Ave, Torres St.<br>Davao City, Philippines<br><br>Mon&#8211;Sat 5am&#8211;11pm &#183; Sun 7am&#8211;8pm</div></div>
+    <div class="branch-card reveal d2"><div class="branch-num">02 &#8212;</div><div class="branch-name">Continental Prime</div><div class="branch-sub">Ecoland Branch</div><div class="branch-addr">Ecoland Drive, Ecoland<br>Davao City, Philippines<br><br>Mon&#8211;Sat 5am&#8211;11pm &#183; Sun 7am&#8211;8pm</div></div>
+    <div class="branch-card reveal d3"><div class="branch-num">03 &#8212;</div><div class="branch-name">Continental Extreme</div><div class="branch-sub">Lanang Branch</div><div class="branch-addr">J.P. Laurel Ave, Lanang<br>Davao City, Philippines<br><br>Mon&#8211;Sat 5am&#8211;11pm &#183; Sun 7am&#8211;8pm</div></div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="classes-bg"></div>
+  <div class="classes-watermark">TRAIN</div>
+  <p class="sec-label reveal" style="position:relative;z-index:2">Programs</p>
+  <h2 class="sec-title reveal d1" style="position:relative;z-index:2">Train With<br>Purpose.</h2>
+  <div class="classes-grid">
+    <div class="class-card reveal d1"><div class="cc-num">01 &#8212;</div><div class="cc-name">Strength &amp; Power</div><p class="cc-desc">Progressive barbell programming for raw strength and muscle gains. Coach-guided, results-driven.</p><span class="cc-tag">All Levels</span></div>
+    <div class="class-card reveal d2"><div class="cc-num">02 &#8212;</div><div class="cc-name">HIIT Conditioning</div><p class="cc-desc">High-intensity circuits built to shred fat, build endurance, and push your limits.</p><span class="cc-tag">Intermediate</span></div>
+    <div class="class-card reveal d3"><div class="cc-num">03 &#8212;</div><div class="cc-name">Boxing &amp; MMA</div><p class="cc-desc">Technique-first combat conditioning. Learn to strike while building elite-level fitness.</p><span class="cc-tag">Beginner Friendly</span></div>
+    <div class="class-card reveal d1"><div class="cc-num">04 &#8212;</div><div class="cc-name">Body Recomposition</div><p class="cc-desc">8-week transformation combining nutrition coaching with progressive training.</p><span class="cc-tag">Program</span></div>
+    <div class="class-card reveal d2"><div class="cc-num">05 &#8212;</div><div class="cc-name">Yoga &amp; Mobility</div><p class="cc-desc">Restore, lengthen, and move freely. The perfect complement to intense training.</p><span class="cc-tag">Recovery</span></div>
+    <div class="class-card reveal d3"><div class="cc-num">06 &#8212;</div><div class="cc-name">1-on-1 Training</div><p class="cc-desc">Fully personalized sessions with a certified trainer. Your goals, your pace.</p><span class="cc-tag">Premium</span></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <p class="sec-label reveal">Membership</p>
+  <h2 class="sec-title reveal d1">Choose Your<br>Level.</h2>
+  <div class="pricing-grid reveal d2">
+    <div class="plan"><div class="plan-name">Essential</div><div class="plan-price"><sup>&#8369;</sup>1,499</div><div class="plan-per">per month</div><ul class="plan-list"><li>Full gym floor access</li><li>Locker room &amp; showers</li><li>5 group classes/month</li><li>Fitness assessment</li></ul><button class="plan-btn"><span>Get Started</span></button></div>
+    <div class="plan hot"><div class="plan-badge">Most Popular</div><div class="plan-name">Premier</div><div class="plan-price"><sup>&#8369;</sup>2,499</div><div class="plan-per">per month</div><ul class="plan-list"><li>Unlimited gym access</li><li>All group classes</li><li>2 PT sessions/month</li><li>Nutrition consultation</li><li>Guest pass (1/month)</li></ul><button class="plan-btn"><span>Get Started</span></button></div>
+    <div class="plan"><div class="plan-name">Elite</div><div class="plan-price"><sup>&#8369;</sup>4,999</div><div class="plan-per">per month</div><ul class="plan-list"><li>Everything in Premier</li><li>8 PT sessions/month</li><li>Dedicated locker</li><li>Priority class booking</li><li>Monthly body analysis</li></ul><button class="plan-btn"><span>Get Started</span></button></div>
+  </div>
+</section>
+
+<section id="trainers">
+  <p class="sec-label reveal">The Team</p>
+  <h2 class="sec-title reveal d1">Guided by<br>The Best.</h2>
+  <div class="trainers-grid">
+    <div class="trainer reveal d1"><div class="trainer-photo"><div class="trainer-bg" style="background-image:url('https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?w=600&q=80')"></div><div class="trainer-letter">M</div><div class="trainer-grad"></div><div class="trainer-accent"></div><div class="trainer-info"><div class="trainer-name">Marco Reyes</div><div class="trainer-role">Strength &amp; Power</div></div></div></div>
+    <div class="trainer reveal d2"><div class="trainer-photo"><div class="trainer-bg" style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80')"></div><div class="trainer-letter">L</div><div class="trainer-grad"></div><div class="trainer-accent"></div><div class="trainer-info"><div class="trainer-name">Lena Santos</div><div class="trainer-role">Boxing &amp; MMA</div></div></div></div>
+    <div class="trainer reveal d3"><div class="trainer-photo"><div class="trainer-bg" style="background-image:url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80')"></div><div class="trainer-letter">D</div><div class="trainer-grad"></div><div class="trainer-accent"></div><div class="trainer-info"><div class="trainer-name">Diego Cruz</div><div class="trainer-role">Nutrition Coach</div></div></div></div>
+    <div class="trainer reveal d4"><div class="trainer-photo"><div class="trainer-bg" style="background-image:url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600&q=80')"></div><div class="trainer-letter">A</div><div class="trainer-grad"></div><div class="trainer-accent"></div><div class="trainer-info"><div class="trainer-name">Ana Villanueva</div><div class="trainer-role">Yoga &amp; Mobility</div></div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bg-photo"></div>
+  <div class="contact-inner">
+    <p class="sec-label reveal">Get In Touch</p>
+    <h2 class="sec-title reveal d1">Come Train<br>With Us.</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="ci-block reveal d1"><div class="ci-label">Headquarters</div><div class="ci-val">2F Continental Building<br>JP Laurel Ave, Torres St.<br>Davao City, Philippines</div></div>
+        <div class="ci-block reveal d2"><div class="ci-label">Hours</div><div class="ci-val">Monday&#8211;Saturday: 5:00am &#8211; 11:00pm<br>Sunday: 7:00am &#8211; 8:00pm</div></div>
+        <div class="ci-block reveal d3"><div class="ci-label">Contact</div><div class="ci-val">+63 917 000 0000<br>hello@contnental.ph</div></div>
+      </div>
+      <div class="reveal d2">
+        <input class="f-input" type="text" placeholder="Your Name">
+        <input class="f-input" type="email" placeholder="Email Address">
+        <input class="f-input" type="text" placeholder="Subject">
+        <textarea class="f-textarea" placeholder="Your message..."></textarea>
+        <button class="f-btn">[ Send Message ]</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Contnental&#174; Fitness Gym</div>
+  <div class="footer-copy">&#169; 2025 Contnental Fitness Gym &#183; Davao City, Philippines</div>
+</footer>
+
+<script>
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.addEventListener('mousemove',e=>{
+  const slash=document.querySelector('.hero-slash');
+  if(!slash)return;
+  const x=(e.clientX/window.innerWidth-0.5)*12;
+  const y=(e.clientY/window.innerHeight-0.5)*8;
+  slash.style.transform=`translate(${x}px,${y}px)`;
+});
+</script>
+</body>
+</html>
